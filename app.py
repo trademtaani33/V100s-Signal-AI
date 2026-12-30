@@ -284,7 +284,7 @@ try:
     st.write("Reason:", reason)
 
     a, b, c = st.columns(3)
-    a.metric("Market price", f'{latest["close"]:.2f}')
+a.metric("Market price", f'{get_live_price():.2f}')
     b.metric("MA9", f'{latest["MA9"]:.2f}')
     c.metric("RSI14", f'{latest["RSI14"]:.2f}')
 
