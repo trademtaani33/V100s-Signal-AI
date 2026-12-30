@@ -44,6 +44,29 @@ def calculate_rsi(series, period=14):
     return rsi
 
 # GET DERIV CANDLES
+def get_live_price():
+    ws = websocket.create_connection(
+        "wss://api.derivws.com/trading/v1/options/ws/public",
+        timeout=10
+    )
+
+    try:
+        ws.send(json.dumps({
+            "ticks": SYMBOL,
+            "subscribe": 1
+        }))
+
+        while True:
+            response = json.loads(ws.recv())
+
+            if "error" in response:
+                raise Exception(response["error"])
+
+            if response.get("msg_type") == "tick":
+                return float(response["tick"]["quote"])
+
+    finally:
+        ws.close()
 def get_candles():
     ws = websocket.create_connection(
         "wss://api.derivws.com/trading/v1/options/ws/public",
